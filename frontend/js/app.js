@@ -788,7 +788,7 @@
     document.getElementById("csvImportInput").addEventListener("change", async (e) => {
       const file = e.target.files[0];
       if (!file) return;
-      if (global.EduBackend.isFileProtocol) {
+      if (global.EduBackend.isStaticMode) {
         showToast("Batch CSV import requires running python server.py", "info");
         e.target.value = "";
         return;
@@ -851,16 +851,16 @@
     });
 
     document.getElementById("downloadPlanPdfBtn").addEventListener("click", () => {
-      if (global.EduBackend.isFileProtocol) {
+      if (global.EduBackend.isStaticMode) {
         global.print();
         return;
       }
-      const sid = document.getElementById("planStudentSelect").value || "STU102";
+      const sid = document.getElementById("planStudentSelect").value || "RK4P25PNA33";
       global.location.href = `/api/reports/student/${encodeURIComponent(sid)}.pdf`;
     });
 
     document.getElementById("downloadCohortCsvBtn").addEventListener("click", () => {
-      if (global.EduBackend.isFileProtocol) {
+      if (global.EduBackend.isStaticMode) {
         global.EduBackend.downloadCohortCsvFallback();
         return;
       }
@@ -868,7 +868,7 @@
     });
 
     document.getElementById("downloadCohortPdfBtn").addEventListener("click", () => {
-      if (global.EduBackend.isFileProtocol) {
+      if (global.EduBackend.isStaticMode) {
         global.print();
         return;
       }
@@ -876,16 +876,16 @@
     });
 
     document.getElementById("downloadStudentPdfBtn").addEventListener("click", () => {
-      if (global.EduBackend.isFileProtocol) {
+      if (global.EduBackend.isStaticMode) {
         global.print();
         return;
       }
-      const sid = document.getElementById("reportStudentSelect").value || "STU102";
+      const sid = document.getElementById("reportStudentSelect").value || "RK4P25PNA33";
       global.location.href = `/api/reports/student/${encodeURIComponent(sid)}.pdf`;
     });
 
     document.getElementById("retrainModelsBtn").addEventListener("click", async () => {
-      if (global.EduBackend.isFileProtocol) {
+      if (global.EduBackend.isStaticMode) {
         showToast("Model retraining runs via python server.py", "info");
         return;
       }
@@ -910,8 +910,8 @@
     initTheme();
     initEvents();
     syncSliderReadouts();
-    if (global.EduBackend.isFileProtocol) {
-      document.getElementById("runtimeModeText").textContent = "Standalone Mode";
+    if (global.EduBackend.isStaticMode) {
+      document.getElementById("runtimeModeText").textContent = "Static Web Mode";
     }
     loadDashboard().catch((err) => showToast(`Failed to load dashboard: ${err.message}`, "error"));
   });

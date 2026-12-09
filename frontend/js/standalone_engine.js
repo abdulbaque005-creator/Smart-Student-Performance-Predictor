@@ -9,6 +9,11 @@
   const HISTORY_KEY = "edupredict_local_history_v1";
 
   const isFileProtocol = global.location.protocol === "file:";
+  const isStaticHost =
+    isFileProtocol ||
+    global.location.hostname.endsWith("github.io") ||
+    global.location.hostname.endsWith("pages.dev");
+  let useLocalMode = isStaticHost;
 
   function getLocalStudents() {
     const saved = global.localStorage.getItem(STORAGE_KEY);
@@ -301,7 +306,7 @@
   }
 
   async function request(url, options = {}, fallbackFn) {
-    if (isFileProtocol) {
+    if (useLocalMode) {
       return fallbackFn();
     }
     try {
@@ -309,11 +314,15 @@
       if (!res.ok) throw new Error(await res.text());
       return await res.json();
     } catch (_) {
+      useLocalMode = true;
       return fallbackFn();
     }
   }
 
   global.EduBackend = {
+    get isStaticMode() {
+      return useLocalMode;
+    },
     isFileProtocol,
     async getOverview(subject, semester) {
       return request(
