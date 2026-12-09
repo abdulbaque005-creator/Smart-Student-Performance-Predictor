@@ -1,0 +1,123 @@
+{
+  "trained_at": "2026-12-09T20:58:01.538514+00:00",
+  "dataset_rows": 500,
+  "train_rows": 400,
+  "test_rows": 100,
+  "best_marks_model": "Linear Regression",
+  "best_risk_model": "Random Forest Classifier",
+  "regression_comparison": [
+    {
+      "model": "Linear Regression",
+      "mae": 2.385,
+      "rmse": 3.095,
+      "r2": 0.9608
+    },
+    {
+      "model": "Decision Tree Regressor",
+      "mae": 4.11,
+      "rmse": 5.265,
+      "r2": 0.8867
+    },
+    {
+      "model": "Random Forest Regressor",
+      "mae": 3.14,
+      "rmse": 3.957,
+      "r2": 0.936
+    }
+  ],
+  "classification_comparison": [
+    {
+      "model": "Logistic Regression",
+      "accuracy": 0.95,
+      "precision": 0.9502,
+      "recall": 0.95,
+      "f1_score": 0.9488
+    },
+    {
+      "model": "Decision Tree Classifier",
+      "accuracy": 0.96,
+      "precision": 0.9599,
+      "recall": 0.96,
+      "f1_score": 0.9594
+    },
+    {
+      "model": "Random Forest Classifier",
+      "accuracy": 0.99,
+      "precision": 0.9904,
+      "recall": 0.99,
+      "f1_score": 0.9901
+    }
+  ],
+  "confusion_matrix_labels": [
+    "Low",
+    "Medium",
+    "High"
+  ],
+  "best_risk_confusion_matrix": [
+    [
+      67,
+      1,
+      0
+    ],
+    [
+      0,
+      23,
+      0
+    ],
+    [
+      0,
+      0,
+      9
+    ]
+  ],
+  "marks_feature_importance": {
+    "midterm_marks": 0.2228,
+    "assignment_score": 0.1737,
+    "subject": 0.1665,
+    "study_hours": 0.1644,
+    "attendance": 0.117,
+    "previous_gpa": 0.0997,
+    "class_participation": 0.056
+  },
+  "risk_feature_importance": {
+    "attendance": 0.3883,
+    "midterm_marks": 0.1823,
+    "assignment_score": 0.1488,
+    "previous_gpa": 0.1156,
+    "class_participation": 0.1085,
+    "study_hours": 0.0481,
+    "subject": 0.0085
+  },
+  "feature_stats": {
+    "attendance": {
+      "mean": 81.829,
+      "std": 12.44,
+      "low_risk_mean": 88.595
+    },
+    "assignment_score": {
+      "mean": 76.306,
+      "std": 14.72,
+      "low_risk_mean": 83.497
+    },
+    "midterm_marks": {
+      "mean": 71.073,
+      "std": 14.673,
+      "low_risk_mean": 78.185
+    },
+    "study_hours": {
+      "mean": 3.531,
+      "std": 1.351,
+      "low_risk_mean": 4.117
+    },
+    "previous_gpa": {
+      "mean": 7.8,
+      "std": 1.504,
+      "low_risk_mean": 8.539
+    },
+    "class_participation": {
+      "mean": 7.135,
+      "std": 1.742,
+      "low_risk_mean": 7.951
+    }
+  }
+}

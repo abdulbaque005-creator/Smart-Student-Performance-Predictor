@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Student Performance Predictor</title>
+  <link rel="icon" href="../assets/logo.png" type="image/png" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-brand">
+        <img src="../assets/logo.png" alt="Smart Student Predictor Logo" class="brand-logo" width="40" height="40" />
+        <div class="brand-text">
+          <span class="brand-title">EduPredict AI</span>
+          <span class="brand-subtitle">Performance Suite</span>
+        </div>
+        <button class="icon-btn mobile-close-btn" id="closeSidebarBtn" type="button" aria-label="Close navigation menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <nav class="nav-list" role="tablist" aria-label="Application Pages">
+        <button class="nav-item is-active" data-page="dashboard" type="button" role="tab" aria-selected="true">
+          <svg class="nav-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+          <span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-page="records" type="button" role="tab" aria-selected="false">
+          <svg class="nav-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Student Records</span>
+        </button>
+        <button class="nav-item" data-page="prediction" type="button" role="tab" aria-selected="false">
+          <svg class="nav-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/><circle cx="12" cy="12" r="3"/></svg>
+          <span>Performance Prediction</span>
+        </button>
+        <button class="nav-item" data-page="risk" type="button" role="tab" aria-selected="false">
+          <svg class="nav-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4M12 17h.01"/></svg>
+          <span>Risk Analysis</span>
+        </button>
+        <button class="nav-item" data-page="plans" type="button" role="tab" aria-selected="false">
+          <svg class="nav-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M8 7h6M8 11h8"/></svg>
+          <span>Improvement Plans</span>
+        </button>
+        <button class="nav-item" data-page="reports" type="button" role="tab" aria-selected="false">
+          <svg class="nav-svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+          <span>Reports &amp; Models</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="status-pill" id="runtimeModePill">
+          <span class="status-dot"></span>
+          <span id="runtimeModeText">ML Engine Ready</span>
+        </div>
+        <p class="sidebar-footnote">Python · Scikit-learn · SQLite</p>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+    <!-- Main Workspace -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-menu-btn" id="openSidebarBtn" type="button" aria-label="Open navigation menu">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+          </button>
+          <div>
+            <h1 class="page-heading" id="pageTitle">Student Analytics Dashboard</h1>
+            <p class="page-subheading" id="pageSubtitle">Overall university academic performance, subject trends, and early-warning alerts.</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button class="alert-chip" id="topRiskAlertBtn" type="button" title="View At-Risk Students">
+            <span class="alert-dot"></span>
+            <span id="topRiskAlertCount">0 High Risk</span>
+          </button>
+          <button class="theme-toggle" id="themeToggleBtn" type="button" aria-label="Toggle color theme">
+            <span id="themeIcon" aria-hidden="true">☀️</span>
+            <span id="themeLabel" class="hide-sm">Light Mode</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="main-content" id="mainContent">
+        <!-- PAGE 1: DASHBOARD -->
+        <section class="page-view is-active" id="page-dashboard" aria-labelledby="pageTitle">
+          <div class="filter-bar card">
+            <div class="filter-controls-row">
+              <div class="filter-group">
+                <label for="dashSubjectFilter">Subject</label>
+                <select id="dashSubjectFilter" class="input-control">
+                  <option value="All">All Subjects</option>
+                </select>
+              </div>
+              <div class="filter-group">
+                <label for="dashSemesterFilter">Semester</label>
+                <select id="dashSemesterFilter" class="input-control">
+                  <option value="All">All Semesters</option>
+                </select>
+              </div>
+            </div>
+            <div class="filter-actions">
+              <button class="btn btn-primary" id="dashQuickPredictBtn" type="button">
+                <span>+ New Prediction</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="kpi-grid">
+            <article class="kpi-card kpi-accent-blue">
+              <div class="kpi-top">
+                <span class="kpi-label">Total students</span>
+                <span class="kpi-icon-wrap kpi-icon-blue">👥</span>
+              </div>
+              <strong class="kpi-value" id="kpiTotalStudents">—</strong>
+              <span class="kpi-meta">Active records in database</span>
+            </article>
+            <article class="kpi-card kpi-accent-teal">
+              <div class="kpi-top">
+                <span class="kpi-label">Average attendance</span>
+                <span class="kpi-icon-wrap kpi-icon-teal">📅</span>
+              </div>
+              <strong class="kpi-value" id="kpiAvgAttendance">—</strong>
+              <span class="kpi-meta">Target benchmark: 85%</span>
+            </article>
+            <article class="kpi-card kpi-accent-indigo">
+              <div class="kpi-top">
+                <span class="kpi-label">Average marks</span>
+                <span class="kpi-icon-wrap kpi-icon-indigo">🎯</span>
+              </div>
+              <strong class="kpi-value" id="kpiAvgMarks">—</strong>
+              <span class="kpi-meta">Mean score out of 100</span>
+            </article>
+            <article class="kpi-card kpi-accent-danger">
+              <div class="kpi-top">
+                <span class="kpi-label">At-risk students</span>
+                <span class="kpi-icon-wrap kpi-icon-danger">⚠️</span>
+              </div>
+              <strong class="kpi-value kpi-danger" id="kpiAtRisk">—</strong>
+              <span class="kpi-meta">High-risk early warning</span>
+            </article>
+          </div>
+
+          <div class="grid-2-uneven">
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Performance Overview by Subject</h2>
+                  <p class="card-subtitle">Average marks out of 100 across core subjects</p>
+                </div>
+                <span class="badge badge-info">Cohort Mean</span>
+              </div>
+              <div class="chart-container" id="subjectBarChart"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Student Risk Distribution</h2>
+                  <p class="card-subtitle">Low, Medium, and High risk breakdown</p>
+                </div>
+              </div>
+              <div class="donut-layout">
+                <div class="chart-container" id="riskDonutChart"></div>
+                <div class="risk-legend" id="riskDonutLegend"></div>
+              </div>
+            </article>
+          </div>
+
+          <div class="grid-2">
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Top-Performing Students</h2>
+                  <p class="card-subtitle">Click any row to inspect profile &amp; predictions</p>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Student ID</th>
+                      <th scope="col">Subject</th>
+                      <th scope="col">Attend</th>
+                      <th scope="col">Midterm</th>
+                      <th scope="col">Score</th>
+                      <th scope="col">Grade</th>
+                    </tr>
+                  </thead>
+                  <tbody id="topPerformersBody"></tbody>
+                </table>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Semester Performance Trend</h2>
+                  <p class="card-subtitle">Average Midterm vs. Predicted Final Marks</p>
+                </div>
+              </div>
+              <div class="chart-container" id="semesterTrendChart"></div>
+            </article>
+          </div>
+
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2>Smart Notifications</h2>
+                <p class="card-subtitle">Automated early-warning alerts for attendance drops &amp; high-risk students</p>
+              </div>
+              <button class="btn btn-ghost btn-sm" id="viewAllRiskBtn" type="button">View Risk Triage →</button>
+            </div>
+            <div class="alerts-grid" id="dashboardAlerts"></div>
+          </article>
+        </section>
+
+        <!-- PAGE 2: STUDENT RECORDS -->
+        <section class="page-view" id="page-records" hidden>
+          <div class="toolbar card">
+            <div class="toolbar-filters">
+              <input type="search" id="recordsSearch" class="input-control" placeholder="Search Name, ID, or Course (e.g. Ab Baque)..." aria-label="Search by Name or Student ID" />
+              <select id="recordsSubject" class="input-control" aria-label="Filter by Subject">
+                <option value="All">All Subjects</option>
+              </select>
+              <select id="recordsRisk" class="input-control" aria-label="Filter by Risk">
+                <option value="All">All Risk Levels</option>
+                <option value="Low">Low Risk</option>
+                <option value="Medium">Medium Risk</option>
+                <option value="High">High Risk</option>
+              </select>
+              <select id="recordsSemester" class="input-control" aria-label="Filter by Semester">
+                <option value="All">All Semesters</option>
+              </select>
+            </div>
+            <div class="toolbar-actions">
+              <label class="btn btn-secondary file-btn">
+                Import CSV
+                <input type="file" id="csvImportInput" accept=".csv" hidden />
+              </label>
+              <button class="btn btn-primary" id="openAddStudentBtn" type="button">+ Add Student</button>
+            </div>
+          </div>
+
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2>Student Academic Database</h2>
+                <p class="card-subtitle" id="recordsCountLabel">Loading records...</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Student ID</th>
+                    <th scope="col">Name</th>
+                    <th scope="col">Sem</th>
+                    <th scope="col">Subject / Course</th>
+                    <th scope="col">Attendance</th>
+                    <th scope="col">Assignment</th>
+                    <th scope="col">Midterm</th>
+                    <th scope="col">Study Hrs</th>
+                    <th scope="col">Prev CGPA</th>
+                    <th scope="col">Final Marks</th>
+                    <th scope="col">Risk</th>
+                    <th scope="col">Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="recordsTableBody"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- PAGE 3: PERFORMANCE PREDICTION -->
+        <section class="page-view" id="page-prediction" hidden>
+          <div class="grid-pred">
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Student Parameters</h2>
+                  <p class="card-subtitle">Load an existing student or adjust sliders to simulate</p>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="predStudentSelect">Quick Load from Database</label>
+                <select id="predStudentSelect" class="input-control"></select>
+              </div>
+
+              <form id="predictionForm" class="stack-form">
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="predStudentId">Student ID</label>
+                    <input id="predStudentId" class="input-control" type="text" value="STU102" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="predSubject">Subject</label>
+                    <select id="predSubject" class="input-control">
+                      <option value="Maths">Maths</option>
+                      <option value="Physics">Physics</option>
+                      <option value="Programming">Programming</option>
+                      <option value="AI/ML">AI/ML</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="slider-field">
+                  <div class="slider-header">
+                    <label for="predAttendance">Attendance (%)</label>
+                    <output id="predAttendanceOut" class="slider-val">52%</output>
+                  </div>
+                  <input id="predAttendance" type="range" min="0" max="100" step="0.5" value="52" />
+                </div>
+
+                <div class="slider-field">
+                  <div class="slider-header">
+                    <label for="predAssignment">Assignment Score (/100)</label>
+                    <output id="predAssignmentOut" class="slider-val">40</output>
+                  </div>
+                  <input id="predAssignment" type="range" min="0" max="100" step="0.5" value="40" />
+                </div>
+
+                <div class="slider-field">
+                  <div class="slider-header">
+                    <label for="predMidterm">Midterm Marks (/100)</label>
+                    <output id="predMidtermOut" class="slider-val">38</output>
+                  </div>
+                  <input id="predMidterm" type="range" min="0" max="100" step="0.5" value="38" />
+                </div>
+
+                <div class="slider-field">
+                  <div class="slider-header">
+                    <label for="predStudyHours">Daily Study Hours</label>
+                    <output id="predStudyHoursOut" class="slider-val">1.0 hrs</output>
+                  </div>
+                  <input id="predStudyHours" type="range" min="0" max="12" step="0.5" value="1" />
+                </div>
+
+                <div class="slider-field">
+                  <div class="slider-header">
+                    <label for="predGpa">Previous CGPA (0–10.0)</label>
+                    <output id="predGpaOut" class="slider-val">7.60</output>
+                  </div>
+                  <input id="predGpa" type="range" min="0" max="10" step="0.05" value="7.60" />
+                </div>
+
+                <div class="slider-field">
+                  <div class="slider-header">
+                    <label for="predParticipation">Class Participation (0–10)</label>
+                    <output id="predParticipationOut" class="slider-val">3.5</output>
+                  </div>
+                  <input id="predParticipation" type="range" min="0" max="10" step="0.5" value="3.5" />
+                </div>
+
+                <label class="checkbox-row">
+                  <input type="checkbox" id="predSaveHistory" checked />
+                  <span>Log prediction to history</span>
+                </label>
+
+                <button type="submit" class="btn btn-primary btn-full">Run ML Prediction</button>
+              </form>
+            </article>
+
+            <div class="pred-results-col">
+              <article class="card">
+                <div class="card-header">
+                  <div>
+                    <h2 id="predResultTitle">Predicted Outcome — STU102</h2>
+                    <p class="card-subtitle">Dual-model inference (Regression + Classification)</p>
+                  </div>
+                  <span class="risk-badge risk-high" id="predRiskBadge">High risk</span>
+                </div>
+
+                <div class="kpi-grid kpi-grid-compact">
+                  <div class="kpi-mini">
+                    <span class="kpi-label">Expected Final Marks</span>
+                    <strong id="predExpectedMarks">—</strong>
+                  </div>
+                  <div class="kpi-mini">
+                    <span class="kpi-label">Expected Grade</span>
+                    <strong id="predExpectedGrade">—</strong>
+                  </div>
+                  <div class="kpi-mini">
+                    <span class="kpi-label">Pass Probability</span>
+                    <strong id="predPassProb">—</strong>
+                  </div>
+                  <div class="kpi-mini">
+                    <span class="kpi-label">Trend vs. Midterm</span>
+                    <strong id="predTrend">—</strong>
+                  </div>
+                </div>
+
+                <div class="risk-prob-bars" id="predRiskProbs"></div>
+              </article>
+
+              <div class="grid-2">
+                <article class="card">
+                  <div class="card-header">
+                    <div>
+                      <h3>Explainable AI — Risk Drivers</h3>
+                      <p class="card-subtitle">Feature deviations vs. low-risk benchmark</p>
+                    </div>
+                  </div>
+                  <div class="chart-container" id="xaiChart"></div>
+                  <ul class="xai-list" id="xaiBullets"></ul>
+                </article>
+
+                <article class="card">
+                  <div class="card-header">
+                    <div>
+                      <h3>Performance Forecast</h3>
+                      <p class="card-subtitle">Projected trajectory if following improvement plan</p>
+                    </div>
+                  </div>
+                  <div class="chart-container" id="forecastChart"></div>
+                  <div class="forecast-pills" id="forecastPills"></div>
+                </article>
+              </div>
+
+              <article class="card">
+                <div class="card-header">
+                  <div>
+                    <h3>Immediate Suggested Actions</h3>
+                    <p class="card-subtitle">Actionable steps derived from student profile</p>
+                  </div>
+                  <button class="btn btn-secondary btn-sm" id="predToPlanBtn" type="button">Open Full Study Plan →</button>
+                </div>
+                <div class="rec-list" id="predRecommendations"></div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- PAGE 4: RISK ANALYSIS -->
+        <section class="page-view" id="page-risk" hidden>
+          <div class="kpi-grid">
+            <article class="kpi-card kpi-accent-danger">
+              <span class="kpi-label">High Risk Students</span>
+              <strong class="kpi-value kpi-danger" id="riskHighCount">—</strong>
+              <span class="kpi-meta">Immediate counselling needed</span>
+            </article>
+            <article class="kpi-card kpi-accent-teal">
+              <span class="kpi-label">Medium Risk Students</span>
+              <strong class="kpi-value" id="riskMedCount">—</strong>
+              <span class="kpi-meta">Monitor &amp; weekly check-ins</span>
+            </article>
+            <article class="kpi-card kpi-accent-blue">
+              <span class="kpi-label">Low Risk Students</span>
+              <strong class="kpi-value" id="riskLowCount">—</strong>
+              <span class="kpi-meta">On track to pass strongly</span>
+            </article>
+            <article class="kpi-card kpi-accent-indigo">
+              <span class="kpi-label">Cohort Avg Pass Prob</span>
+              <strong class="kpi-value" id="riskPassAvg">—</strong>
+              <span class="kpi-meta">Model-estimated pass rate</span>
+            </article>
+          </div>
+
+          <div class="grid-2">
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Attendance vs. Midterm Marks</h2>
+                  <p class="card-subtitle">Cohort distribution colored by predicted risk tier</p>
+                </div>
+              </div>
+              <div class="chart-container" id="riskScatterChart"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Global Risk Feature Importance</h2>
+                  <p class="card-subtitle">Top factors driving the trained risk classifier</p>
+                </div>
+              </div>
+              <div class="chart-container" id="riskImportanceChart"></div>
+            </article>
+          </div>
+
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2>Priority Support Triage</h2>
+                <p class="card-subtitle">Sorted by highest risk probability</p>
+              </div>
+              <div class="inline-filters">
+                <select id="riskTriageFilter" class="input-control input-sm" aria-label="Filter Triage Tier">
+                  <option value="AtRisk">High &amp; Medium Risk</option>
+                  <option value="High">High Risk Only</option>
+                  <option value="Medium">Medium Risk Only</option>
+                  <option value="All">All Students</option>
+                </select>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Student ID</th>
+                    <th scope="col">Subject</th>
+                    <th scope="col">Attend</th>
+                    <th scope="col">Midterm</th>
+                    <th scope="col">Pred Marks</th>
+                    <th scope="col">Pass Prob</th>
+                    <th scope="col">Risk Tier</th>
+                    <th scope="col">High-Risk Prob</th>
+                    <th scope="col">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="riskTriageBody"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- PAGE 5: IMPROVEMENT PLANS -->
+        <section class="page-view" id="page-plans" hidden>
+          <div class="toolbar card">
+            <div class="toolbar-filters">
+              <div class="filter-group-inline">
+                <label for="planStudentSelect">Student</label>
+                <select id="planStudentSelect" class="input-control"></select>
+              </div>
+              <div class="slider-inline">
+                <label for="planTargetHours">Target Study Hrs/Day:</label>
+                <input id="planTargetHours" type="range" min="1.5" max="8" step="0.5" value="3.5" />
+                <output id="planTargetHoursOut" class="slider-val">3.5 hrs</output>
+              </div>
+            </div>
+            <div class="toolbar-actions">
+              <button class="btn btn-secondary" id="downloadPlanCsvBtn" type="button">Download Schedule (CSV)</button>
+              <button class="btn btn-primary" id="downloadPlanPdfBtn" type="button">Download Student PDF</button>
+            </div>
+          </div>
+
+          <article class="card" id="planSummaryBanner">
+            <div class="plan-banner-grid">
+              <div>
+                <h2 id="planStudentTitle">STU102 — Maths</h2>
+                <span class="risk-badge risk-high" id="planRiskBadge">High risk</span>
+              </div>
+              <div class="kpi-mini">
+                <span class="kpi-label">Attendance</span>
+                <strong id="planAttMetric">—</strong>
+              </div>
+              <div class="kpi-mini">
+                <span class="kpi-label">Midterm Marks</span>
+                <strong id="planMidMetric">—</strong>
+              </div>
+              <div class="kpi-mini">
+                <span class="kpi-label">Predicted Final</span>
+                <strong id="planPredMetric">—</strong>
+              </div>
+            </div>
+          </article>
+
+          <div class="grid-2">
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Personalized Recommendations</h2>
+                  <p class="card-subtitle">Problem-to-action guidance mapped from academic gaps</p>
+                </div>
+              </div>
+              <div class="rec-list" id="planRecList"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2>AI Study Planner — Weekly Schedule</h2>
+                  <p class="card-subtitle" id="planWeeklyTotalLabel">7-day structured timetable</p>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Day</th>
+                      <th scope="col">Focus Area</th>
+                      <th scope="col">Hours</th>
+                      <th scope="col">Action Plan</th>
+                    </tr>
+                  </thead>
+                  <tbody id="studyPlanBody"></tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- PAGE 6: REPORTS & MODELS -->
+        <section class="page-view" id="page-reports" hidden>
+          <div class="grid-2">
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Cohort Performance Exports</h2>
+                  <p class="card-subtitle">Full dataset with predicted marks, grades, pass probability, and risk tiers</p>
+                </div>
+              </div>
+              <div class="export-actions">
+                <button class="btn btn-primary" id="downloadCohortCsvBtn" type="button">Download Cohort CSV</button>
+                <button class="btn btn-secondary" id="downloadCohortPdfBtn" type="button">Download Cohort PDF</button>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2>Individual Student PDF Report</h2>
+                  <p class="card-subtitle">Includes academic snapshot, Explainable AI drivers, and improvement plan</p>
+                </div>
+              </div>
+              <div class="export-actions">
+                <select id="reportStudentSelect" class="input-control"></select>
+                <button class="btn btn-primary" id="downloadStudentPdfBtn" type="button">Download Student PDF</button>
+              </div>
+            </article>
+          </div>
+
+          <div class="grid-2">
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2>1. Marks Prediction (Regression)</h2>
+                  <p class="card-subtitle" id="bestRegLabel">Best model: —</p>
+                </div>
+                <span class="badge badge-info">Target: final_marks</span>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Model</th>
+                      <th scope="col">MAE</th>
+                      <th scope="col">RMSE</th>
+                      <th scope="col">R² Score</th>
+                    </tr>
+                  </thead>
+                  <tbody id="regMetricsBody"></tbody>
+                </table>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2>2. Risk Detection (Classification)</h2>
+                  <p class="card-subtitle" id="bestClfLabel">Best model: —</p>
+                </div>
+                <span class="badge badge-success">Target: risk_category</span>
+              </div>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Model</th>
+                      <th scope="col">Accuracy</th>
+                      <th scope="col">Precision</th>
+                      <th scope="col">Recall</th>
+                      <th scope="col">F1 Score</th>
+                    </tr>
+                  </thead>
+                  <tbody id="clfMetricsBody"></tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2>Confusion Matrix &amp; Retraining</h2>
+                <p class="card-subtitle" id="modelMetaSummary">Evaluated on held-out 20% test split</p>
+              </div>
+              <button class="btn btn-primary" id="retrainModelsBtn" type="button">Retrain Models on Database</button>
+            </div>
+            <div class="cm-wrapper" id="confusionMatrixContainer"></div>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Native Dialog: Add / Edit Student -->
+  <dialog id="studentFormDialog" class="modal-dialog" aria-labelledby="studentDialogTitle">
+    <form id="studentModalForm" method="dialog" class="modal-content">
+      <div class="modal-header">
+        <h2 id="studentDialogTitle">Add / Update Student Record</h2>
+        <button class="icon-btn" id="closeStudentDialogBtn" type="button" aria-label="Close modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="mStudentId">Student ID</label>
+            <input id="mStudentId" class="input-control" type="text" required placeholder="STU601" />
+          </div>
+          <div class="form-group">
+            <label for="mStudentName">Student Name</label>
+            <input id="mStudentName" class="input-control" type="text" placeholder="e.g. Ab Baque" />
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="mSemester">Semester</label>
+            <input id="mSemester" class="input-control" type="number" min="1" max="8" value="4" required />
+          </div>
+          <div class="form-group">
+            <label for="mCourseName">Course Name (optional)</label>
+            <input id="mCourseName" class="input-control" type="text" placeholder="e.g. CSE202 - OOP" />
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="mSubject">Subject</label>
+            <select id="mSubject" class="input-control">
+              <option value="Maths">Maths</option>
+              <option value="Physics">Physics</option>
+              <option value="Programming">Programming</option>
+              <option value="AI/ML">AI/ML</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="mAttendance">Attendance (%)</label>
+            <input id="mAttendance" class="input-control" type="number" min="0" max="100" step="0.1" value="80" required />
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="mAssignment">Assignment Score</label>
+            <input id="mAssignment" class="input-control" type="number" min="0" max="100" step="0.1" value="75" required />
+          </div>
+          <div class="form-group">
+            <label for="mMidterm">Midterm Marks</label>
+            <input id="mMidterm" class="input-control" type="number" min="0" max="100" step="0.1" value="72" required />
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="mStudyHours">Study Hours / Day</label>
+            <input id="mStudyHours" class="input-control" type="number" min="0" max="16" step="0.5" value="3.0" required />
+          </div>
+          <div class="form-group">
+            <label for="mGpa">Previous CGPA (0–10.0)</label>
+            <input id="mGpa" class="input-control" type="number" min="0" max="10" step="0.05" value="7.60" required />
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="mParticipation">Class Participation (0–10)</label>
+            <input id="mParticipation" class="input-control" type="number" min="0" max="10" step="0.5" value="7.0" required />
+          </div>
+          <div class="form-group">
+            <label for="mFinalMarks">Final Marks (optional)</label>
+            <input id="mFinalMarks" class="input-control" type="number" min="0" max="100" step="0.1" placeholder="Leave blank if pending" />
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="cancelStudentDialogBtn" type="button">Cancel</button>
+        <button class="btn btn-primary" type="submit">Save Record</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Native Dialog: Student Quick Inspector -->
+  <dialog id="inspectorDialog" class="modal-dialog" aria-labelledby="inspectorTitle">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div>
+          <h2 id="inspectorTitle">Student Analysis</h2>
+          <p class="card-subtitle" id="inspectorSubtitle"></p>
+        </div>
+        <button class="icon-btn" id="closeInspectorBtn" type="button" aria-label="Close inspector">✕</button>
+      </div>
+      <div class="modal-body" id="inspectorBody"></div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="inspectorPlanBtn" type="button">Study Plan</button>
+        <button class="btn btn-primary" id="inspectorPredictBtn" type="button">Open in Predictor</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Chart Tooltip & Toast Container -->
+  <div class="chart-tooltip" id="chartTooltip" hidden></div>
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+
+  <script defer src="js/standalone_data.js"></script>
+  <script defer src="js/standalone_engine.js"></script>
+  <script defer src="js/charts.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>
